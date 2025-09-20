@@ -1,0 +1,825 @@
+/* /Auth/auth.css */
+
+/* --- Global & Font --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+@font-face {
+    font-family: 'Optimistic';
+    src: url('../Assets/Fonts/Optimistic_Text_A_Md.ttf');
+}
+
+/* --- Body & Theme --- */
+body {
+    font-family: "Optimistic", sans-serif;
+    background: #f4f5f7;
+    color: #1c1c1e;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    position: relative; /* For background animation positioning */
+    overflow: hidden; /* Hide animation overflow */
+}
+
+/* --- Auth Container & Card --- */
+.auth-container {
+    width: 100%;
+    max-width: 420px;
+}
+
+.auth-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 24px;    
+    border: 2px solid #0e639c;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08); /* Standard app shadow */
+    position: relative; /* For theme toggle positioning */
+    text-align: center;
+}
+
+/* Theme Toggle Button */
+.theme-toggle {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: none;
+    border: 2px solid #e0e0e0;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.theme-toggle:hover {
+    border-color: #0e639c;
+    transform: scale(1.1);
+}
+
+.theme-icon {
+    font-size: 18px;
+    transition: transform 0.3s ease;
+}
+
+.theme-toggle:hover .theme-icon {
+    transform: rotate(180deg);
+}
+
+/* Theme Transition Circle */
+.theme-transition-circle {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: #1e1e1e;
+    transform: translate(-50%, -50%);
+    transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    z-index: 999;
+    pointer-events: none;
+    opacity: 0;
+}
+
+.theme-transition-circle.expanding {
+    width: 200vmax;
+    height: 200vmax;
+    opacity: 1;
+}
+
+.theme-transition-circle.light-mode {
+    background: #f4f5f7;
+}
+
+.auth-card {
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+.auth-card.fade-out {
+    opacity: 0;
+    transform: translateY(-20px);
+}
+
+.auth-title {
+    font-size: 32px;
+    font-weight: bold;
+    color: #0e639c;
+    margin-bottom: 8px;
+}
+
+.auth-subtitle {
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 24px;
+}
+
+/* --- Form & Inputs --- */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.input-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    background-color: #555; /* Standard inactive icon color */
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-repeat: no-repeat;
+    z-index: 2; /* Ensure icon is above the input field */
+    mask-repeat: no-repeat;
+}
+/* Correctly formatted data URIs for SVG icons */
+.icon-user { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E"); }
+.icon-email { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z'/%3E%3Cpolyline points='22,6 12,13 2,6'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z'/%3E%3Cpolyline points='22,6 12,13 2,6'/%3E%3C/svg%3E"); }
+.icon-password { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='11' width='18' height='11' rx='2' ry='2'/%3E%3Cpath d='M7 11V7a5 5 0 0 1 10 0v4'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='11' width='18' height='11' rx='2' ry='2'/%3E%3Cpath d='M7 11V7a5 5 0 0 1 10 0v4'/%3E%3C/svg%3E"); }
+.icon-referral { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 12 20 22 4 22 4 12'/%3E%3Crect x='2' y='7' width='20' height='5'/%3E%3Cline x1='12' y1='22' x2='12' y2='7'/%3E%3Cpath d='M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z'/%3E%3Cpath d='M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 12 20 22 4 22 4 12'/%3E%3Crect x='2' y='7' width='20' height='5'/%3E%3Cline x1='12' y1='22' x2='12' y2='7'/%3E%3Cpath d='M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z'/%3E%3Cpath d='M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z'/%3E%3C/svg%3E"); }
+
+.password-toggle-icon {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    background-color: #555; /* Standard inactive icon color */
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.password-toggle-icon:hover {
+    background-color: #0e639c; /* Standard active/hover color */
+}
+
+.icon-eye { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E"); }
+.icon-eye-slash { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24'/%3E%3Cline x1='1' y1='1' x2='23' y2='23'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24'/%3E%3Cline x1='1' y1='1' x2='23' y2='23'/%3E%3C/svg%3E"); }
+
+.input-prefix {
+    position: absolute;
+    left: 40px; /* Position it after the icon */
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+    font-weight: 600; /* Make it bolder */
+    color: #1c1c1e; /* Match input text color */
+    pointer-events: none; /* Make it non-interactive */
+    z-index: 10; /* Ensure it's above the input field */
+}
+
+
+.auth-form input {
+    width: 100%;
+    padding: 12px 40px; /* Symmetrical padding for icons on both sides */
+    border: 2px solid #e1e5e9;
+    border-radius: 8px;
+    background-color: #ffffff;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    position: relative; /* Needed for z-index to work */
+}
+
+/* Adjust padding for inputs without a right-side icon */
+.auth-form input:not([type="password"]) {
+    padding-right: 12px;
+}
+
+/* Adjust left padding for the referral input to make space for the prefix */
+#signup-referral {
+    padding-left: 80px; /* 40px for icon + 40px for prefix */
+}
+
+.auth-form input:focus {
+    outline: none;
+    border-color: #0e639c;
+}
+
+.auth-form input.input-error {
+    border-color: #d9534f;
+    box-shadow: 0 0 0 3px rgba(217, 83, 79, 0.1);
+    animation: inputShake 0.4s ease;
+}
+
+.auth-form input.input-success {
+    border-color: #28a745;
+    box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.1);
+}
+
+@keyframes inputShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-3px); }
+    75% { transform: translateX(3px); }
+}
+
+/* Input validation states */
+.input-wrapper.validating::after {
+    content: "⟳";
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6c757d;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: translateY(-50%) rotate(360deg); }
+}
+
+.input-wrapper.valid::after {
+    content: "✓";
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #28a745;
+    font-weight: bold;
+}
+
+.input-wrapper.invalid::after {
+    content: "✗";
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #d9534f;
+    font-weight: bold;
+}
+
+
+/* --- Password Strength Indicator --- */
+#password-strength-container {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: -8px; /* Pull it closer to the input */
+}
+
+.strength-bar {
+    flex-grow: 1;
+    height: 5px;
+    background-color: #e0e0e0;
+    border-radius: 2.5px;
+    transition: background-color 0.3s ease;
+}
+
+#password-strength-text {
+    font-size: 12px;
+    font-weight: 500;
+    color: #555;
+    min-width: 70px; /* Prevent layout shift */
+    text-align: right;
+}
+
+/* Strength levels */
+.strength-bar.weak { background-color: #d9534f; }
+.strength-bar.medium { background-color: #f0ad4e; }
+.strength-bar.strong { background-color: #5bc0de; }
+.strength-bar.very-strong { background-color: #5cb85c; }
+
+.dark-mode #password-strength-text {
+    color: #bbb;
+}
+
+.dark-mode .strength-bar {
+    background-color: #444;
+}
+.dark-mode .strength-bar.weak { background-color: #c9302c; }
+.dark-mode .strength-bar.medium { background-color: #ec971f; }
+.dark-mode .strength-bar.strong { background-color: #31b0d5; }
+.dark-mode .strength-bar.very-strong { background-color: #449d44; }
+
+
+/* --- Referral Display --- */
+.referral-name-display {
+    display: none; /* Hidden by default */
+    font-size: 13px;
+    color: #0e639c;
+    background-color: #e7f5ff;
+    padding: 8px;
+    border-radius: 6px;
+    margin-top: -8px; /* Pull it closer to the input */
+    margin-bottom: 8px;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(14, 99, 156, 0.2);
+}
+
+.referral-name-display.show {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.referral-name-display.error {
+    color: #d9534f;
+    background-color: rgba(217, 83, 79, 0.1);
+    border-color: rgba(217, 83, 79, 0.2);
+}
+
+.referral-name-display.success {
+    color: #28a745;
+    background-color: rgba(40, 167, 69, 0.1);
+    border-color: rgba(40, 167, 69, 0.2);
+}
+
+/* --- Form Description (for forgot password) --- */
+.form-description {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 16px;
+    line-height: 1.4;
+}
+
+/* --- Form Options (Remember Me / Forgot Password) --- */
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    margin-top: -8px; /* Pull it closer to the inputs */
+    margin-bottom: 8px;
+}
+
+/* Modifier for when there's only one option (like on signup page) */
+.form-options.single-option {
+    justify-content: flex-start;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    color: #555;
+    white-space: nowrap; /* Prevent the label from wrapping */
+}
+
+.remember-me span {
+    padding-left: 8px; /* Space between checkbox and text */
+}
+
+.remember-me input {
+    /* Hide the default checkbox */
+    display: none;
+}
+
+/* New SVG Checkbox Style */
+.check {
+  cursor: pointer;
+  position: relative;
+  margin: auto;
+  width: 18px;
+  height: 18px;
+  -webkit-tap-highlight-color: transparent;
+  transform: translate3d(0, 0, 0);
+}
+
+.check:before {
+  content: "";
+  position: absolute;
+  top: -15px;
+  left: -15px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(14, 99, 156, 0.05);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.check svg {
+  position: relative;
+  z-index: 1;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke: #c8ccd4;
+  stroke-width: 1.5;
+  transform: translate3d(0, 0, 0);
+  transition: all 0.2s ease;
+}
+
+.check svg path {
+  stroke-dasharray: 60;
+  stroke-dashoffset: 0;
+}
+
+.check svg polyline {
+  stroke-dasharray: 22;
+  stroke-dashoffset: 66;
+}
+
+.check:hover:before { opacity: 1; }
+.check:hover svg { stroke: #0e639c; }
+
+.extra-link a {
+    color: #0e639c;
+    text-decoration: none;
+    font-weight: 500;
+}
+.extra-link a:hover { text-decoration: underline; }
+
+.remember-me input:checked + .check svg { stroke: #0e639c; }
+
+.remember-me input:checked + .check svg path {
+  stroke-dashoffset: 60;
+  transition: all 0.3s linear;
+}
+
+.remember-me input:checked + .check svg polyline {
+  stroke-dashoffset: 42;
+  transition: all 0.2s linear;
+  transition-delay: 0.15s;
+}
+
+/* --- Error Message --- */
+.error-msg {
+    color: #dc3545;
+    background-color: transparent;
+    border: 1px solid #dc3545;
+    font-size: 14px;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin: 8px 0 4px 0;
+    min-height: 36px;
+    max-height: 36px;
+    overflow: hidden;
+    line-height: 1.4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.error-msg.success {
+    color: #155724;
+    background-color: transparent;
+    border-color: #155724;
+}
+
+.error-msg.warning {
+    color: #856404;
+    background-color: transparent;
+    border-color: #856404;
+}
+
+.error-msg.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.error-msg:not(.show) {
+    opacity: 0;
+    transform: translateY(-10px);
+}
+
+.error-msg.shake {
+    animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-4px); }
+    20%, 40%, 60%, 80% { transform: translateX(4px); }
+}
+
+/* --- Button & Spinner --- */
+.auth-btn {
+    padding: 12px 20px;
+    border-radius: 8px;
+    background: #0e639c;
+    color: #fff;
+    font-weight: bold;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative; /* Needed for spinner positioning */
+    overflow: hidden; /* Hide anything that might spill out */
+    min-height: 48px; /* Set a fixed height to prevent size change */
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(14, 99, 156, 0.3);
+}
+
+.auth-btn:hover:not(:disabled) {
+    background: #0b4f7a;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(14, 99, 156, 0.4);
+}
+
+.auth-btn:active:not(:disabled) {
+    transform: translateY(0);
+    transition: transform 0.1s ease;
+}
+
+.auth-btn:disabled {
+    background: #6c757d;
+    cursor: not-allowed;
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.auth-btn.loading {
+    pointer-events: none;
+}
+
+.auth-btn.success {
+    background: #28a745;
+    animation: successPulse 0.6s ease;
+}
+
+@keyframes successPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.auth-btn .btn-text {
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.auth-btn .btn-icon {
+    font-size: 18px;
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: all 0.3s ease;
+}
+
+.auth-btn.success .btn-icon {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.auth-btn .spinner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top: 2px solid #fff;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    opacity: 0; /* Hidden by default */
+    transition: opacity 0.3s ease;
+}
+
+.auth-btn.loading .spinner,
+.auth-btn:disabled .spinner  {
+    opacity: 1; /* Show spinner when button is disabled */
+}
+
+.auth-btn.loading .btn-text,
+.auth-btn:disabled .btn-text  {
+    opacity: 0; /* Hide text when button is disabled */
+}
+
+@keyframes spin { 
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* --- Switch Auth Link --- */
+.switch-auth {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #555;
+}
+
+.switch-auth a {
+    color: #0e639c;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.switch-auth a:hover {
+    text-decoration: underline;
+}
+
+/* --- Dark Mode --- */
+.dark-mode body {
+    background: #1e1e1e;
+    color: #d4d4d4;
+}
+
+.dark-mode .auth-card {
+    background: #2d2d30;
+    border-color: #0e639c; /* Ensure border is visible in dark mode */
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3); /* Standard app shadow for dark mode */
+}
+
+.dark-mode .theme-toggle {
+    border-color: #555;
+    color: #d4d4d4;
+}
+
+.dark-mode .theme-toggle:hover {
+    border-color: #0e639c;
+}
+
+.dark-mode .auth-subtitle,
+.dark-mode .switch-auth {
+    color: #bbb;
+}
+
+.dark-mode .form-description {
+    color: #bbb;
+}
+
+.dark-mode .remember-me,
+.dark-mode .extra-link a {
+    color: #bbb;
+}
+
+.dark-mode .check svg {
+    stroke: #6a737d;
+}
+
+.dark-mode .check:hover svg,
+.dark-mode .remember-me input:checked + .check svg {
+    border-color: #0e639c;
+}
+
+.dark-mode .input-prefix {
+    color: #d4d4d4; /* Match dark mode input text color */
+}
+
+.dark-mode .input-icon {
+    background-color: #d4d4d4; /* Standard dark mode inactive color */
+}
+
+.dark-mode .password-toggle-icon {
+    background-color: #d4d4d4; /* Standard dark mode inactive color */
+}
+
+.dark-mode .password-toggle-icon:hover {
+    background-color: #0e639c; /* Standard active/hover color */
+}
+
+.dark-mode .auth-form input {
+    background-color: #2d2d30;
+    border-color: #555;
+    color: #d4d4d4;
+}
+
+.dark-mode .auth-form input:focus {
+    border-color: #0e639c;
+}
+
+.dark-mode .referral-name-display {
+    background-color: #1c3a50;
+    color: #a5d8ff;
+}
+
+/* --- Animated Background --- */
+.area {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* Place it behind all content */
+}
+
+.circles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+.circles li {
+    position: absolute;
+    display: block;
+    list-style: none;
+    width: 20px;
+    height: 20px;
+    background: rgba(14, 99, 156, 0.2); /* Base color, JS will override opacity */
+    /* Animation is now handled by JavaScript */
+}
+
+.circles li:nth-child(1) {
+    left: 25%;
+    width: 80px;
+    height: 80px;
+    animation-delay: 0s;
+}
+.circles li:nth-child(2) {
+    left: 10%;
+    width: 20px;
+    height: 20px;
+    animation-delay: 2s;
+    animation-duration: 12s;
+}
+.circles li:nth-child(3) {
+    left: 70%;
+    width: 20px;
+    height: 20px;
+    animation-delay: 4s;
+}
+.circles li:nth-child(4) {
+    left: 40%;
+    width: 60px;
+    height: 60px;
+    animation-delay: 0s;
+    animation-duration: 18s;
+}
+.circles li:nth-child(5) {
+    left: 65%;
+    width: 20px;
+    height: 20px;
+    animation-delay: 0s;
+}
+.circles li:nth-child(6) {
+    left: 75%;
+    width: 110px;
+    height: 110px;
+    animation-delay: 3s;
+    background: rgba(14, 99, 156, 0.15);
+}
+.circles li:nth-child(7) {
+    left: 35%;
+    width: 150px;
+    height: 150px;
+    animation-delay: 7s;
+    background: rgba(14, 99, 156, 0.1);
+}
+.circles li:nth-child(8) {
+    left: 50%;
+    width: 25px;
+    height: 25px;
+    animation-delay: 15s;
+    animation-duration: 45s;
+}
+.circles li:nth-child(9) {
+    left: 20%;
+    width: 15px;
+    height: 15px;
+    animation-delay: 2s;
+    animation-duration: 35s;
+    background: rgba(14, 99, 156, 0.25);
+}
+.circles li:nth-child(10) {
+    left: 85%;
+    width: 150px;
+    height: 150px;
+    animation-delay: 0s;
+    animation-duration: 11s;
+    background: rgba(14, 99, 156, 0.1);
+}
+
+/* --- Animated Background Dark Mode Overrides --- */
+.dark-mode .circles li {
+    background: rgba(165, 216, 255, 0.1); /* Light blue accent with low alpha for dark mode */
+}
+
+.dark-mode .circles li:nth-child(6) {
+    background: rgba(165, 216, 255, 0.08);
+}
+.dark-mode .circles li:nth-child(7) {
+    background: rgba(165, 216, 255, 0.05);
+}
+.dark-mode .circles li:nth-child(9) {
+    background: rgba(165, 216, 255, 0.12);
+}
+.dark-mode .circles li:nth-child(10) {
+    background: rgba(165, 216, 255, 0.05);
+}
